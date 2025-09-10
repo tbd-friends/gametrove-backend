@@ -1,4 +1,5 @@
 ﻿using integration_services.Infrastructure;
+using integration_services.Infrastructure.Cdc;
 using integration_services.Infrastructure.Publishing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

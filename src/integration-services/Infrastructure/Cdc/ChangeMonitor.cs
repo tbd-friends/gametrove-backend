@@ -1,7 +1,7 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
 
-namespace integration_services.Infrastructure;
+namespace integration_services.Infrastructure.Cdc;
 
 public class ChangeMonitor(
     string tableName,

@@ -1,6 +1,7 @@
 ﻿// See https://aka.ms/new-console-template for more information
 using integration_services.Handlers;
 using integration_services.Infrastructure;
+using integration_services.Infrastructure.Cdc;
 using integration_services.Services;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
