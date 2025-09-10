@@ -1,10 +1,11 @@
 ﻿using System.Dynamic;
 using integration_services.Infrastructure.Cdc;
+using integration_services.Infrastructure.Contracts;
 using integration_services.Infrastructure.Publishing;
 
 namespace integration_services.Infrastructure;
 
-public static class LsnHelperExtensions
+public static class CdcHelperExtensions
 {
     public static object ToObject(this IDictionary<string, object> entity)
     {

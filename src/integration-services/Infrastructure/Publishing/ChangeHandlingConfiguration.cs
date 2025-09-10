@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using integration_services.Infrastructure.Contracts;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace integration_services.Infrastructure.Publishing;
 

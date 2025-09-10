@@ -1,4 +1,6 @@
-﻿namespace integration_services.Infrastructure.Publishing;
+﻿using integration_services.Infrastructure.Contracts;
+
+namespace integration_services.Infrastructure.Publishing;
 
 public class ChangesPublisher(IPublisherLookup lookup) : IChangePublisher
 {

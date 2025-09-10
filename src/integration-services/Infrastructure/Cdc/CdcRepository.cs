@@ -1,9 +1,10 @@
 ﻿using Dapper;
+using integration_services.Infrastructure.Contracts;
 using Microsoft.Data.SqlClient;
 
 namespace integration_services.Infrastructure.Cdc;
 
-public class CdcRepository(string connectionString)
+public class CdcRepository(string connectionString) : ICdcRepository
 {
     public async Task<IEnumerable<CdcChangeRecord>> GetChangesAsync(
         string tableName,
@@ -36,26 +37,6 @@ public class CdcRepository(string connectionString)
 
         var result = await connection.QuerySingleOrDefaultAsync<byte[]?>(
             $"SELECT sys.fn_cdc_get_min_lsn('{tableName}')");
-
-        return result;
-    }
-
-    public async Task<byte[]?> GetMaxLsnAsync()
-    {
-        await using var connection = new SqlConnection(connectionString);
-
-        var result = await connection.QuerySingleOrDefaultAsync<byte[]?>(
-            "SELECT sys.fn_cdc_get_max_lsn()");
-
-        return result;
-    }
-
-    public async Task<byte[]?> GetMaxLsnAsync(string tableName)
-    {
-        await using var connection = new SqlConnection(connectionString);
-
-        var result = await connection.QuerySingleOrDefaultAsync<byte[]?>(
-            $"SELECT MAX(__$seqval) as MaxLsn FROM cdc.{tableName}_CT");
 
         return result;
     }

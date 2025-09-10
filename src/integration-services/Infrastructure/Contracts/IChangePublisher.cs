@@ -1,4 +1,6 @@
-﻿namespace integration_services.Infrastructure.Publishing;
+﻿using integration_services.Infrastructure.Publishing;
+
+namespace integration_services.Infrastructure.Contracts;
 
 public interface IChangePublisher
 {
