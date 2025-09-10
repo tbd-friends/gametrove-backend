@@ -11,17 +11,29 @@ public class DomainEventService(IServiceScopeFactory factory) : BackgroundServic
     private IEventBus _eventBus = null!;
     private ISender _sender = null!;
 
+    private readonly List<Task> _subscriptions = [];
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await using var scope = factory.CreateAsyncScope();
         _eventBus = scope.ServiceProvider.GetRequiredService<IEventBus>();
         _sender = scope.ServiceProvider.GetRequiredService<ISender>();
 
-        await foreach (var pricingEvent in _eventBus.SubscribeAsync<PricingUpdateRequested>()
-                           .WithCancellation(stoppingToken))
+        _subscriptions.Add(SubscribeToPricingChanges(stoppingToken));
+        
+        await Task.WhenAll(_subscriptions);
+    }
+
+    private Task SubscribeToPricingChanges(CancellationToken stoppingToken)
+    {
+        return Task.Run(async () =>
         {
-            await ProcessPricingRequest(pricingEvent, stoppingToken);
-        }
+            await foreach (var pricingEvent in _eventBus.SubscribeAsync<PricingUpdateRequested>()
+                               .WithCancellation(stoppingToken))
+            {
+                await ProcessPricingRequest(pricingEvent, stoppingToken);
+            }
+        }, stoppingToken);
     }
 
     private async Task ProcessPricingRequest(PricingUpdateRequested @event, CancellationToken stoppingToken)

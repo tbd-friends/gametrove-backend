@@ -1,0 +1,11 @@
+﻿namespace integration_services.Handlers.Models;
+
+public class Game
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public int PlatformId { get; set; }
+    public int PublisherId { get; set; }
+    public DateTime UpdatedDate { get; set; }
+    public Guid Identifier { get; set; }
+}

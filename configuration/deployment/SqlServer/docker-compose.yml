@@ -10,6 +10,7 @@ services:
     environment:
       - ACCEPT_EULA=Y
       - MSSQL_SA_PASSWORD=${SQL_PASS}
+      - MSSQL_AGENT_ENABLED=true
 
 networks:
   application:

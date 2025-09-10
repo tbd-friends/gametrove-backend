@@ -2,22 +2,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "igdb-api", "src\igdb-api\igdb-api.csproj", "{F5D34B0B-685C-4B41-BF4B-9CB6A454B258}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Scripts", "Scripts", "{837D9A05-F6D4-479F-95B9-76AC43061B64}"
-	ProjectSection(SolutionItems) = preProject
-		scripts\security-scan.ps1 = scripts\security-scan.ps1
-		scripts\View.sql = scripts\View.sql
-		scripts\002_Profiles.sql = scripts\002_Profiles.sql
-		scripts\003_migrate_pricing.sql = scripts\003_migrate_pricing.sql
-		scripts\004_igdb_mappings.sql = scripts\004_igdb_mappings.sql
-		scripts\005_pricing_statistics.sql = scripts\005_pricing_statistics.sql
-		scripts\006_pricing_highlights.sql = scripts\006_pricing_highlights.sql
-		scripts\007_games_estimated_pricing.sql = scripts\007_games_estimated_pricing.sql
-		scripts\008_reviews.sql = scripts\008_reviews.sql
-		scripts\009_fn_GetSoundexName.sql = scripts\009_fn_GetSoundexName.sql
-		scripts\010_view_searchablegames.sql = scripts\010_view_searchablegames.sql
-		scripts\011_game_average_differences.sql = scripts\011_game_average_differences.sql
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "aspire-app-host", "configuration\aspire\aspire-app-host\aspire-app-host.csproj", "{78E9B93A-1701-4823-881C-0C59BE2F3565}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "games-api", "src\games-api\games-api.csproj", "{43AD5156-16BF-4E11-AE32-8C7825C30CBB}"
@@ -61,6 +45,14 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "shared-kernel-application", "src\shared-kernel-application\shared-kernel-application.csproj", "{B1BDC480-4990-459F-9149-B6F3DA370B15}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "games.infrastructure-pricecharting-api", "src\games.infrastructure-pricecharting-api\games.infrastructure-pricecharting-api.csproj", "{1C84A4D7-59AD-4E94-A652-A073CC8409F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Query", "Query", "{0379B453-5B69-4F2E-BB95-F1F38820AC10}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Integration", "Integration", "{B253BCE5-5BE9-4534-997B-8394D256CF58}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "integration.models", "src\integration.models\integration.models.csproj", "{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "integration-services", "src\integration-services\integration-services.csproj", "{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -276,6 +268,30 @@ Global
 		{1C84A4D7-59AD-4E94-A652-A073CC8409F1}.Release|x64.Build.0 = Release|Any CPU
 		{1C84A4D7-59AD-4E94-A652-A073CC8409F1}.Release|x86.ActiveCfg = Release|Any CPU
 		{1C84A4D7-59AD-4E94-A652-A073CC8409F1}.Release|x86.Build.0 = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|x64.Build.0 = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Debug|x86.Build.0 = Debug|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|x64.ActiveCfg = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|x64.Build.0 = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|x86.ActiveCfg = Release|Any CPU
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A}.Release|x86.Build.0 = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|x64.Build.0 = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Debug|x86.Build.0 = Debug|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|x64.ActiveCfg = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|x64.Build.0 = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|x86.ActiveCfg = Release|Any CPU
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -301,5 +317,8 @@ Global
 		{C55406AC-CB75-4AC1-A37C-F6A4E4A5837E} = {53637D9B-90D1-4368-A631-62FD173C53DF}
 		{B1BDC480-4990-459F-9149-B6F3DA370B15} = {53637D9B-90D1-4368-A631-62FD173C53DF}
 		{1C84A4D7-59AD-4E94-A652-A073CC8409F1} = {6FCFBA11-EBCF-4D89-A60F-F7091E2FD731}
+		{0379B453-5B69-4F2E-BB95-F1F38820AC10} = {1AD55C0B-FB12-4353-A997-A7BFF8C7D5F5}
+		{187C6C01-575F-4A75-B4E8-CEE0CC2F1A2A} = {B253BCE5-5BE9-4534-997B-8394D256CF58}
+		{4C22BDA4-ED3F-4899-8335-C1AED9C2E879} = {B253BCE5-5BE9-4534-997B-8394D256CF58}
 	EndGlobalSection
 EndGlobal
