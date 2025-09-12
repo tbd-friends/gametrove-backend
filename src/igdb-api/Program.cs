@@ -1,5 +1,7 @@
-using Authentication.Extensions;
+using aspire_service_defaults;
+using authentication.Extensions;
 using FastEndpoints;
+using igdb_api;
 using igdb_api.Infrastructure;
 using igdb_application;
 using igdb_infrastructure_api;
@@ -9,10 +11,7 @@ using shared_kernel_infrastructure.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults()
-    .AddApplication()
-    .AddInfrastructure()
-    .AddInfrastructureApi()
-    .AddChannelEventBus();
+    .IncludeIgdbApi();
 
 builder.Services.AddFastEndpoints();
 

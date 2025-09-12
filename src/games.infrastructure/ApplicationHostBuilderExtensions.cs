@@ -1,4 +1,4 @@
-﻿using games_application.Contracts;
+﻿using games.shared;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
@@ -6,7 +6,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Infrastructure.Contexts;
-using TbdDevelop.GameTrove.Games.Infrastructure.Services;
 
 namespace TbdDevelop.GameTrove.Games.Infrastructure;
 
@@ -29,9 +28,7 @@ public static class ApplicationHostBuilderExtensions
         builder.Services.AddScoped<GameTrackingContext>(provider =>
             provider.GetRequiredService<IDbContextFactory<GameTrackingContext>>().CreateDbContext());
 
-        builder.Services.AddScoped(typeof(IRepository<>), typeof(GamesRepository<>));
-
-        builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+        builder.Services.AddKeyedScoped(typeof(IRepository<>), Constants.RepositoryKey, typeof(GamesRepository<>));
 
         return builder;
     }

@@ -1,4 +1,4 @@
-namespace Authentication.Configuration;
+namespace authentication.Configuration;
 
 public sealed class Auth0Options
 {

@@ -1,6 +1,8 @@
 ﻿using Ardalis.Result;
 using games_application.Specifications;
+using games.shared;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Domain.Entities;
 
@@ -14,7 +16,10 @@ public static class UpdateUserProfile
         string? FavoriteGame)
         : ICommand<Result>;
 
-    public class Handler(IRepository<Profile> profiles) : ICommandHandler<Command, Result>
+    public class Handler(
+        [FromKeyedServices(Constants.RepositoryKey)]
+        IRepository<Profile> profiles)
+        : ICommandHandler<Command, Result>
     {
         public async ValueTask<Result> Handle(Command command, CancellationToken cancellationToken)
         {

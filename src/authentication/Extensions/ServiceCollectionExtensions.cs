@@ -1,14 +1,14 @@
-using Authentication.Abstractions;
-using Authentication.Configuration;
-using Authentication.Services;
+using System.Security.Claims;
+using authentication.Abstractions;
+using authentication.Configuration;
+using authentication.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
-using System.Security.Claims;
 
-namespace Authentication.Extensions;
+namespace authentication.Extensions;
 
 public static class ServiceCollectionExtensions
 {

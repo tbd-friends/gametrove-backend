@@ -1,5 +1,5 @@
-using Authentication.Abstractions;
-using Authentication.Extensions;
+using authentication.Abstractions;
+using authentication.Extensions;
 using FastEndpoints;
 using Microsoft.AspNetCore.Http.HttpResults;
 

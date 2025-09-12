@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Ardalis.Result" />
+      <PackageReference Include="Mediator.Abstractions" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\pricecharting.domain\pricecharting.domain.csproj" />
+      <ProjectReference Include="..\pricecharting.shared\pricecharting.shared.csproj" />
+      <ProjectReference Include="..\shared-kernel\shared-kernel.csproj" />
+    </ItemGroup>
+
+</Project>

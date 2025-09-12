@@ -1,7 +1,9 @@
 ﻿using Ardalis.Result;
 using games_application.Command.Games.Specifications;
 using games_application.Specifications;
+using games.shared;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Domain.Entities;
@@ -12,7 +14,9 @@ public static class LinkToIgdb
 {
     public record Command(Guid Identifier, int IgdbGameId) : ICommand<Result<Guid>>;
 
-    public class Handler(IRepository<Game> games) : ICommandHandler<Command, Result<Guid>>
+    public class Handler(
+        [FromKeyedServices(Constants.RepositoryKey)]
+        IRepository<Game> games) : ICommandHandler<Command, Result<Guid>>
     {
         public async ValueTask<Result<Guid>> Handle(Command command, CancellationToken cancellationToken)
         {
@@ -22,7 +26,7 @@ public static class LinkToIgdb
             {
                 return Result.Conflict();
             }
-            
+
             game.AssociateWithIgdb(command.IgdbGameId);
 
             await games.UpdateAsync(game, cancellationToken);

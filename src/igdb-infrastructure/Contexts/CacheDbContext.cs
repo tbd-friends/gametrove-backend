@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using igdb_domain.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace igdb_infrastructure.Contexts;
 

@@ -1,4 +1,4 @@
-namespace Authentication.Models;
+namespace authentication.Models;
 
 public sealed record AuthenticationResult
 {

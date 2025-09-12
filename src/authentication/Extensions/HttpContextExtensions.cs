@@ -1,9 +1,9 @@
-using Authentication.Abstractions;
-using Authentication.Models;
+using authentication.Abstractions;
+using authentication.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Authentication.Extensions;
+namespace authentication.Extensions;
 
 public static class HttpContextExtensions
 {

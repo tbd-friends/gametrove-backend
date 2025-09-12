@@ -1,6 +1,8 @@
 ﻿using Ardalis.Result;
 using games_application.Specifications;
+using games.shared;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Domain.Entities;
 
@@ -21,7 +23,9 @@ public static class PostReview
     ) : ICommand<Result>;
 
     public class Handler(
+        [FromKeyedServices(Constants.RepositoryKey)]
         IRepository<Game> games,
+        [FromKeyedServices(Constants.RepositoryKey)]
         IRepository<Review> reviews) : ICommandHandler<Command, Result>
     {
         public async ValueTask<Result> Handle(Command command, CancellationToken cancellationToken)

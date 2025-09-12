@@ -11,7 +11,10 @@ public static class ApplicationHostBuilderExtensions
     public static TBuilder AddApplication<TBuilder>(this TBuilder builder)
         where TBuilder : IHostApplicationBuilder
     {
-        builder.Services.AddMediator(options => { options.ServiceLifetime = ServiceLifetime.Scoped; });
+        builder.Services.AddMediator(options =>
+        {
+            options.ServiceLifetime = ServiceLifetime.Scoped;
+        });
 
         builder.AddMediatorFluentValidation(configure =>
         {

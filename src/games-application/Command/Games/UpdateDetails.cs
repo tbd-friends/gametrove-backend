@@ -1,7 +1,9 @@
 ﻿using Ardalis.Result;
 using games_application.Command.Games.Specifications;
 using games_application.Specifications;
+using games.shared;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Domain.Entities;
@@ -17,8 +19,11 @@ public static class UpdateDetails
         Guid? PublisherIdentifier) : ICommand<Result>;
 
     public class Handler(
+        [FromKeyedServices(Constants.RepositoryKey)]
         IRepository<Game> games,
+        [FromKeyedServices(Constants.RepositoryKey)]
         IRepository<Platform> platforms,
+        [FromKeyedServices(Constants.RepositoryKey)]
         IRepository<Publisher> publishers)
         : ICommandHandler<Command, Result>
     {

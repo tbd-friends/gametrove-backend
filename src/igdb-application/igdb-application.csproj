@@ -17,7 +17,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\games.shared\games.shared.csproj" />
       <ProjectReference Include="..\igdb-domain\igdb-domain.csproj" />
+      <ProjectReference Include="..\igdb.shared\igdb.shared.csproj" />
       <ProjectReference Include="..\shared-kernel-infrastructure\shared-kernel-infrastructure.csproj" />
       <ProjectReference Include="..\shared-kernel\shared-kernel.csproj" />
     </ItemGroup>

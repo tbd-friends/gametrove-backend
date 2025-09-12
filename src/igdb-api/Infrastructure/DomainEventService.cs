@@ -8,12 +8,13 @@ namespace igdb_api.Infrastructure;
 
 public class DomainEventService(IServiceScopeFactory factory) : BackgroundService
 {
-    private IEventBus _eventBus;
-    private ISender _sender;
+    private IEventBus _eventBus = null!;
+    private ISender _sender = null!;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await using var scope = factory.CreateAsyncScope();
+        
         _eventBus = scope.ServiceProvider.GetRequiredService<IEventBus>();
         _sender = scope.ServiceProvider.GetRequiredService<ISender>();
 

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>f97732da-b220-4669-803c-13777fd42b1c</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <PackageReference Include="FastEndpoints" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\games-api\games-api.csproj" />
+      <ProjectReference Include="..\igdb-api\igdb-api.csproj" />
+      <ProjectReference Include="..\pricecharting.api\pricecharting.api.csproj" />
+      <ProjectReference Include="..\query.api\query.api.csproj" />
+    </ItemGroup>
+
+</Project>

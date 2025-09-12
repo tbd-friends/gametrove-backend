@@ -24,7 +24,7 @@ public static class ApplicationHostBuilderExtensions
         builder.Services.AddTransient<CacheDbContext>(provider =>
             provider.GetRequiredService<IDbContextFactory<CacheDbContext>>().CreateDbContext());
 
-        builder.Services.AddScoped(typeof(IRepository<>), typeof(IgdbRepository<>));
+        builder.Services.AddKeyedScoped(typeof(IRepository<>), "igdb", typeof(IgdbRepository<>));
 
         return builder;
     }

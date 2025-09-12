@@ -1,13 +1,12 @@
-using Authentication.Abstractions;
-using Authentication.Configuration;
-using Authentication.Models;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
-using System.Net.Http.Json;
 using System.Security.Claims;
 using System.Text.Json;
+using authentication.Abstractions;
+using authentication.Configuration;
+using authentication.Models;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
-namespace Authentication.Services;
+namespace authentication.Services;
 
 internal sealed class Auth0AuthenticationService : IAuthenticationService
 {

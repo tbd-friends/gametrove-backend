@@ -2,7 +2,9 @@
 using FluentValidation;
 using games_application.Command.Games.Specifications;
 using games_application.Specifications;
+using games.shared;
 using Mediator;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel;
 using shared_kernel.Contracts;
 using TbdDevelop.GameTrove.Games.Domain.Entities;
@@ -16,7 +18,11 @@ public static class AddNewGame
         Guid PlatformIdentifier,
         int? IgdbGameId = null) : ICommand<Result<Guid>>;
 
-    public sealed class Handler(IRepository<Game> games, IRepository<Platform> platforms)
+    public sealed class Handler(
+        [FromKeyedServices(Constants.RepositoryKey)]
+        IRepository<Game> games,
+        [FromKeyedServices(Constants.RepositoryKey)]
+        IRepository<Platform> platforms)
         : ICommandHandler<Command, Result<Guid>>
     {
         public async ValueTask<Result<Guid>> Handle(Command command, CancellationToken cancellationToken)
@@ -44,7 +50,9 @@ public static class AddNewGame
     {
         private readonly IRepository<Game> _repository;
 
-        public Validator(IRepository<Game> repository)
+        public Validator(
+            [FromKeyedServices(Constants.RepositoryKey)]
+            IRepository<Game> repository)
         {
             _repository = repository;
 

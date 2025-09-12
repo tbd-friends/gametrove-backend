@@ -1,7 +1,7 @@
-using Authentication.Models;
 using System.Security.Claims;
+using authentication.Models;
 
-namespace Authentication.Abstractions;
+namespace authentication.Abstractions;
 
 public interface IAuthenticationService
 {

@@ -1,4 +1,4 @@
-namespace Authentication.Abstractions;
+namespace authentication.Abstractions;
 
 public interface ITokenService
 {

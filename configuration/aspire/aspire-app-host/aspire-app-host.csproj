@@ -18,9 +18,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\..\src\api-gateway\api-gateway.csproj" />
-      <ProjectReference Include="..\..\..\src\games-api\games-api.csproj" />
-      <ProjectReference Include="..\..\..\src\igdb-api\igdb-api.csproj" />
+      <ProjectReference Include="..\..\..\src\application.api\application.api.csproj" />
+      <ProjectReference Include="..\..\..\src\query.infrastructure.services\query.infrastructure.services.csproj" />
     </ItemGroup>
 
 </Project>

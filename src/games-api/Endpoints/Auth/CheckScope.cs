@@ -1,4 +1,4 @@
-using Authentication.Extensions;
+using authentication.Extensions;
 using FastEndpoints;
 using Microsoft.AspNetCore.Http.HttpResults;
 

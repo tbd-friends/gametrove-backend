@@ -1,20 +1,14 @@
-using Authentication.Extensions;
+using aspire_service_defaults;
+using authentication.Extensions;
 using FastEndpoints;
-using games_application;
-using games_infrastructure_pricecharting_api;
 using Microsoft.Extensions.Http.Resilience;
-using shared_kernel_infrastructure.Extensions;
-using TbdDevelop.GameTrove.GameApi.Infrastructure;
-using TbdDevelop.GameTrove.Games.Infrastructure;
+using TbdDevelop.GameTrove.GameApi;
 
 var builder = WebApplication
     .CreateBuilder(args);
 
-builder.AddServiceDefaults();
-builder.AddInfrastructure();
-builder.AddApplication();
-builder.AddSecretStore();
-builder.AddPriceChartingInfrastructure();
+builder.AddServiceDefaults()
+    .IncludeGamesApi();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -39,8 +33,6 @@ builder.Services.ConfigureHttpClientDefaults(http =>
 });
 
 builder.Services.AddAuth0Authentication(builder.Configuration);
-
-builder.Services.AddHostedService<DomainEventService>();
 
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("AuthPolicy", policy =>

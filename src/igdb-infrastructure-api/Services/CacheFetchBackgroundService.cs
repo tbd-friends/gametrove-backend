@@ -22,7 +22,7 @@ public class CacheFetchBackgroundService(
 
         while (!stoppingToken.IsCancellationRequested)
         {
-            var repository = scope.ServiceProvider.GetRequiredService<IRepository<CacheQueueEntry>>();
+            var repository = scope.ServiceProvider.GetRequiredKeyedService<IRepository<CacheQueueEntry>>("igdb");
 
             var queue = await repository.ListAsync(new QueuedRequestByEnteredDateSpec(), stoppingToken);
 

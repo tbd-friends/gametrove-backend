@@ -2,6 +2,8 @@
 using Ardalis.Specification;
 using igdb_application.Contracts;
 using igdb_domain.Entities;
+using igdb.shared;
+using Microsoft.Extensions.DependencyInjection;
 using shared_kernel.Contracts;
 
 namespace igdb_infrastructure_api.Services.Fetchers;
@@ -13,6 +15,7 @@ public interface IFetcher
 
 public class GameFetcher(
     IGameService service,
+    [FromKeyedServices(Constants.RepositoryKey)]
     IRepository<Game> games
 ) : IFetcher
 {
